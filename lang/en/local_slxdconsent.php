@@ -34,7 +34,7 @@ $string['privacy:metadata:statements'] = 'The exact text accepted.';
 $string['privacy:metadata:timecreated'] = 'When it was accepted.';
 $string['privacy:metadata:userid'] = 'The person who accepted it.';
 $string['slxdconsent:view'] = 'View purchase consents';
-$string['statement_terms'] = 'I have read and accept the <a href="{$a}" target="_blank">Terms and conditions</a>.';
+$string['statement_terms'] = 'By paying you accept the <a href="{$a}" target="_blank">Terms and conditions</a>.';
 $string['statement_withdrawal'] = 'I want to be able to start the course now and I know that, when I open the first lesson, I lose the right of withdrawal.';
 $string['termsurl'] = 'Terms and conditions';
 $string['termsurl_desc'] = 'Address of the terms the buyer has to accept. When empty, they are not asked for.';

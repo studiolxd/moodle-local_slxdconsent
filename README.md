@@ -5,7 +5,7 @@
 Moodle local plugin that keeps proof of what a buyer accepts before paying for a course: the terms and conditions and,
 for digital content, that they want to start at once and lose the right of withdrawal when they do.
 
-It stores who, what, when and the exact text accepted. It does not draw the checkboxes: the page that takes the payment
+It stores who, what, when and the exact text accepted. It does not draw them: the page that takes the payment
 (a theme or another plugin) does.
 
 ## Requirements
@@ -28,7 +28,8 @@ The texts are language strings (`statement_terms`, `statement_withdrawal`), whic
 
 ## For the page that takes the payment
 
-1. Show `\local_slxdconsent\consent::statements()`: `name` and `text` (HTML) of each one, unticked.
+1. Show `\local_slxdconsent\consent::statements()`: `name`, `text` (HTML) and `checkbox` of each one: an
+   unticked checkbox when it is true; otherwise, a sentence beside the button that pays.
 2. Before paying, call the web service `local_slxdconsent_record` (AJAX) with `component`, `paymentarea`, `itemid` (those
    of the payment) and `accepted` (the names). It fails unless every statement is accepted. The text stored is the
    server's, not the browser's.

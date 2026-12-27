@@ -39,7 +39,10 @@ final class consent {
     /**
      * The statements a buyer has to accept, in the current language.
      *
-     * @return array[] name and text (HTML), in order.
+     * The terms are accepted by paying: a sentence beside the button that pays. Losing the right of withdrawal takes an
+     * express consent: a checkbox, unticked.
+     *
+     * @return array[] name, text (HTML) and checkbox (whether the buyer has to tick it), in order.
      */
     public static function statements(): array {
         $statements = [];
@@ -48,10 +51,15 @@ final class consent {
             $statements[] = [
                 'name' => self::TERMS,
                 'text' => get_string('statement_terms', 'local_slxdconsent', (new \core\url($url))->out()),
+                'checkbox' => false,
             ];
         }
         if (get_config('local_slxdconsent', 'withdrawal')) {
-            $statements[] = ['name' => self::WITHDRAWAL, 'text' => get_string('statement_withdrawal', 'local_slxdconsent')];
+            $statements[] = [
+                'name' => self::WITHDRAWAL,
+                'text' => get_string('statement_withdrawal', 'local_slxdconsent'),
+                'checkbox' => true,
+            ];
         }
         return $statements;
     }
